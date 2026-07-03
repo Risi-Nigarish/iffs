@@ -1,0 +1,58 @@
+/* App Layout Styles */
+.main-grid {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.column-left {
+  position: relative;
+}
+
+.column-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Badge Layout */
+.header-badges {
+  display: flex;
+  gap: 10px;
+}
+
+/* Animations for new submissions */
+@keyframes highlightNew {
+  0% {
+    background: rgba(139, 92, 246, 0.15);
+    border-color: var(--accent-ai);
+    transform: scale(0.98);
+  }
+  100% {
+    background: rgba(255, 255, 255, 0.02);
+    border-color: rgba(255, 255, 255, 0.04);
+    transform: scale(1);
+  }
+}
+
+.new-feedback-item {
+  animation: highlightNew 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Responsiveness adjustments */
+@media (max-width: 1100px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .column-left {
+    display: flex;
+    justify-content: center;
+  }
+  
+  .column-left > div {
+    width: 100%;
+    max-width: 380px;
+  }
+}
